@@ -10,17 +10,7 @@ Automate classroom attendance with face detection, student management, attendanc
 
 ---
 
-## 🖼️ Project Preview
 
-<!-- Add your website screenshots inside a folder named screenshots -->
-
-<p align="center">
-  <img src="screenshots/dashboard.png" alt="Face ID Attendance Dashboard" width="850"/>
-</p>
-
-> 📸 *Replace the image above with your actual website dashboard screenshot.*
-
----
 
 ## 🚀 About the Project
 
