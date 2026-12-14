@@ -1,447 +1,209 @@
-# 🎓 Face ID Attendance Management System
+<div align="center">
 
-<p align="center">
+# Face ID Attendance Management System
 
-**An intelligent, AI-powered attendance management platform using facial recognition**
+**AI-powered classroom attendance using facial recognition, with portals for Admins, Lecturers and Students.**
 
-Automate classroom attendance with face detection, student management, attendance analytics, and a dedicated portal for Admins, Lecturers, and Students.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-YuNet%20%2B%20SFace-5C3EE8?logo=opencv&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-frontend-F7DF1E?logo=javascript&logoColor=black)
 
-</p>
+[Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [Privacy](#privacy-and-security) · [Roadmap](#roadmap)
 
----
-
-
-
-## 🚀 About the Project
-
-**Face ID Attendance Management System** is a web-based application designed to simplify classroom attendance using facial recognition technology.
-
-The system enables lecturers to capture or upload classroom images, identify students using AI-powered face matching, and generate attendance records. Admins can manage students and staff, while students can monitor their attendance, access campus services, and submit feedback or grievances.
-
-The system is built with a modern web frontend and a Python-based backend, using OpenCV for face detection and recognition.
+</div>
 
 ---
 
-## ✨ Key Features
+## Overview
 
-<table>
-<tr>
-<td width="50%">
+Face ID Attendance Management System is a web application that automates classroom attendance. Lecturers capture or upload a class photo, the system matches faces against the class roster, and an attendance draft is produced for review. Admins manage students and grievances, while students track their attendance and submit feedback.
 
-### 🔐 Authentication & Roles
-- Admin, Lecturer and Student login
-- Role-based dashboards
-- Demo accounts for testing
+## Features
 
-</td>
-<td width="50%">
-
-### 🧑‍💻 Face Recognition
-- AI-based face detection
-- Student face matching
-- Admission photo enrollment
-- Multiple face angles support
-
-</td>
-</tr>
-
-<tr>
-<td width="50%">
-
-### 📸 Smart Attendance
-- Capture photos using a webcam
-- Upload classroom photos
-- Automated student identification
-- Attendance draft review
-
-</td>
-<td width="50%">
-
-### 📊 Reports & Analytics
-- Attendance percentage tracking
-- Subject-wise reports
-- Attendance bar charts
-- 75% attendance target
-
-</td>
-</tr>
-
-<tr>
-<td width="50%">
-
-### 🏫 Student Services
-- Timetable dashboard
-- Campus facilities directory
-- Hostel floor & bed map
-- Student service cards
-
-</td>
-<td width="50%">
-
-### 📝 Student Feedback
-- Submit grievances
-- Provide lecture feedback
-- Attach supporting documents
-- Admin status management
-
-</td>
-</tr>
-</table>
-
----
-
-## 👥 User Roles
-
-| Role | Features |
+| Area | Capabilities |
 |---|---|
-| 🛡️ Admin | Manage students, review grievances, manage system information |
-| 👨‍🏫 Lecturer / Staff | Take attendance, scan class photos, review attendance drafts, enroll student photos |
-| 🎓 Student | View personal attendance, timetable, services, submit feedback and grievances |
+| **Authentication** | Role-based login and dashboards for Admin, Lecturer and Student |
+| **Face recognition** | Detection, roster-based matching and multi-angle enrollment |
+| **Attendance** | Webcam capture or photo upload, automated identification, draft review |
+| **Reports** | Subject-wise percentages, bar charts, 75% attendance target |
+| **Student services** | Timetable, facilities directory, hostel floor and bed map |
+| **Feedback** | Grievances, lecture feedback, attachments and admin status updates |
 
----
+### User roles
 
-## 🧠 Face Recognition Technology
+| Role | Responsibilities |
+|---|---|
+| **Admin** | Manage students and system information, enroll photos, review grievances |
+| **Lecturer / Staff** | Scan class photos, review attendance drafts, enroll student photos |
+| **Student** | View attendance, timetable and services, submit feedback and grievances |
 
-The attendance system uses CPU-based facial recognition models:
-
-- **OpenCV YuNet** – Face detection
-- **OpenCV SFace** – Face feature extraction and matching
-- **Face Embeddings** – Facial representations used for matching students
-- **Roster-Based Matching** – Faces are matched only against students in the relevant class roster
-
-### Face Enrollment Process
-
-1. Admin or assigned lecturer enrolls a student.
-2. One or more admission photos are captured or uploaded.
-3. Written consent is recorded before photo enrollment.
-4. The system creates facial templates from enrolled photos.
-5. Face embeddings are stored separately from the original photos.
-6. During classroom attendance scanning, detected faces are compared with the relevant class roster.
-7. Attendance is generated as a draft for lecturer review.
-
----
-
-## 🔄 System Workflow
+## Architecture
 
 ```mermaid
-flowchart TD
-    A[User Login] --> B{User Role}
-    B --> C[Admin Dashboard]
-    B --> D[Lecturer Dashboard]
-    B --> E[Student Dashboard]
-    C --> F[Student Management]
-    D --> G[Capture / Upload Class Photo]
-    G --> H[Face Detection - YuNet]
-    H --> I[Face Matching - SFace]
-    I --> J[Attendance Draft]
-    J --> K[Lecturer Review]
-    K --> L[Attendance Report]
-    E --> M[View Personal Attendance]
+flowchart LR
+    U(["Admin, Lecturer, Student"]) --> UI["Web frontend<br/>HTML, CSS, JavaScript"]
+    UI --> API["FastAPI backend"]
+    API --> DET["YuNet<br/>face detection"]
+    DET --> REC["SFace<br/>feature matching"]
+    API --> DATA[("Student records, photos<br/>and attendance")]
+    REC --> EMB[("Face embeddings<br/>stored separately")]
 ```
 
----
+### Attendance workflow
 
-## 🛠️ Tech Stack
+```mermaid
+sequenceDiagram
+    actor L as Lecturer
+    participant UI as Browser
+    participant API as FastAPI
+    participant CV as YuNet and SFace
 
-| Technology | Purpose |
+    L->>UI: Capture or upload class photo
+    UI->>API: Send photo for scanning
+    API->>CV: Detect faces
+    CV->>CV: Match against class roster
+    CV-->>API: Matched students
+    API-->>UI: Attendance draft
+    L->>UI: Review the draft
+```
+
+### Enrollment pipeline
+
+```mermaid
+flowchart LR
+    A["Record written consent"] --> B["Capture or upload<br/>1 to 3 photos"]
+    B --> C["Create face templates"]
+    C --> D[("Store embeddings separately")]
+```
+
+## Tech stack
+
+| Layer | Technology |
 |---|---|
-| HTML5 | Frontend structure |
-| CSS3 | Styling and responsive UI |
-| JavaScript | Frontend interactions |
-| Python | Backend programming |
-| FastAPI | Backend API framework |
-| Uvicorn | Development server |
-| OpenCV | Face detection and recognition |
-| YuNet | Face detection model |
-| SFace | Face recognition / feature matching |
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python, FastAPI |
+| Server | Uvicorn |
+| Computer vision | OpenCV, YuNet, SFace (CPU-based) |
 
----
-
-## 📂 Project Structure
-
-```text
-FaceID/
-│
-├── backend/
-│   ├── main.py
-│   ├── requirements.txt
-│   ├── models/
-│   │   ├── YuNet model
-│   │   ├── SFace model
-│   │   └── README.md
-│   ├── venv/
-│   └── ...
-│
-├── screenshots/
-│   ├── dashboard.png
-│   ├── login.png
-│   ├── attendance.png
-│   └── student_dashboard.png
-│
-├── frontend/
-│   └── ...
-│
-└── README.md
-```
-
-> 📌 *The structure above is illustrative. Update it to match your actual repository folders.*
-
----
-
-## ⚙️ Installation & Setup
+## Quick start
 
 ### Prerequisites
 
-Install the following before running the project:
-
-- Python 3.10+ (use the version compatible with your dependencies)
+- Python 3.10 or later (compatible with your dependencies)
 - Git
-- VS Code / VS Code Insiders
-- Webcam (for live face capture)
-- Modern web browser
+- A modern web browser
+- A webcam for live capture
 
-### 1️⃣ Clone the Repository
+### Installation
 
 ```bash
 git clone https://github.com/RishiPatil48/FaceID.git
-```
-
-### 2️⃣ Navigate to the Project Folder
-
-```bash
-cd FaceID
-```
-
-### 3️⃣ Navigate to the Backend
-
-```bash
-cd backend
-```
-
-### 4️⃣ Create a Virtual Environment
-
-```bash
+cd FaceID/backend
 python -m venv venv
-```
 
-### 5️⃣ Activate the Virtual Environment
-
-**Windows:**
-
-```bash
+# Windows
 venv\Scripts\activate
-```
 
-**macOS / Linux:**
-
-```bash
+# macOS / Linux
 source venv/bin/activate
-```
 
-### 6️⃣ Install Dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 7️⃣ Start the Server
+### Run
 
 ```bash
 uvicorn main:app --reload
 ```
 
-### 8️⃣ Open the Application
+Open **http://127.0.0.1:8000/login.html**.
 
-Visit the login page in your browser:
-
-**http://127.0.0.1:8000/login.html**
-
----
-
-## 🔑 Demo Login Credentials
-
-Use the following credentials to test the application locally.
+### Demo credentials
 
 | Role | Username / USN | Password |
 |---|---|---|
-| 🛡️ Admin | `admin` | `admin123` |
-| 👨‍🏫 Lecturer | `lecturer` | `lecturer123` |
-| 🎓 Student | `1AB23CS001` | `student123` |
+| Admin | `admin` | `admin123` |
+| Lecturer | `lecturer` | `lecturer123` |
+| Student | `1AB23CS001` | `student123` |
 
-The Student Services dashboard also displays the demo student login for local demonstrations.
+> [!WARNING]
+> These accounts are for local testing only. Change or disable them before any real deployment.
 
-> ⚠️ **Demo credentials only:** These credentials are intended for local testing. Change or disable demo accounts before any real deployment.
+## Project structure
 
----
+```text
+FaceID/
+├── backend/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── models/          # YuNet and SFace models
+├── frontend/
+├── screenshots/
+└── README.md
+```
 
-## 📸 Attendance Capture
+## Usage notes
 
-Lecturers can:
+### Enrollment
 
-- Capture class photos using the browser camera.
-- Upload classroom photos for attendance scanning.
-- Detect faces using OpenCV YuNet.
-- Match detected faces using SFace.
-- Generate attendance drafts for review.
+- One photo is enough; up to three improve the template.
+- Recommended angles are front-facing, slightly upward and slightly downward.
 
-### Image Quality
+### Image quality
 
-The application does not reject an image solely because of low pixel count. However, images that are blurry, dark, poorly framed, or contain unclear faces may need to be retaken.
+Images are not rejected for low pixel count alone. Retake photos that are blurry, dark, poorly framed or show unclear faces.
 
-For better results:
+### Attendance reports
 
-- Ensure sufficient lighting.
-- Keep faces visible.
-- Avoid excessive blur.
-- Use front-facing images where possible.
+Percentages are based on sessions recorded by lecturers. Subjects without sessions show **Not Recorded**.
 
----
+### Attachments
 
-## 👤 Student Face Enrollment
+Grievance and feedback uploads accept `PDF`, `PNG`, `JPG`, `JPEG` and `TXT`, up to **5 MB**.
 
-Admins and authorized lecturers can enroll students using admission photos.
+### Camera access
 
-- Upload or capture **1 to 3 photos**.
-- Recommended angles: front-facing, slightly upward, slightly downward.
-- One photo is sufficient for enrollment.
-- Additional angles can improve the face template.
-- Written consent must be recorded before enrollment.
+The browser camera works on `localhost` or over HTTPS. It may not work on a remote HTTP site.
 
-The student photos are stored with the student record, while face embeddings are stored separately.
-
----
-
-## 📊 Attendance & Reports
-
-The system provides:
-
-- Student-specific attendance percentages.
-- Subject-wise attendance tracking.
-- Attendance reports with bar charts.
-- A target attendance percentage of **75%**.
-- Attendance based on sessions recorded by lecturers.
-
-Subjects with no recorded sessions are displayed as **Not Recorded**.
-
----
-
-## 🏫 Campus Services
-
-The demonstration portal also includes:
-
-- 📅 Sample seven-day timetable
-- 🏢 Campus facilities directory
-- 🛏️ Hostel floor-by-floor bed map
-- 📈 Student attendance cards
-- 📝 Student grievances and lecture feedback
-
-**Timetable note:** Saturday classes end at 12:00 PM in the sample timetable.
-
-> ⚠️ Timetable, facilities, hostel rooms, and vacancy information are illustrative demo data. They are not verified campus information or a live hostel reservation system.
-
----
-
-## 📝 Grievance & Feedback System
-
-Students can submit:
-
-- General grievances
-- Lecture feedback
-- Supporting attachments
-
-### Supported File Types
-
-`PDF` · `PNG` · `JPG` · `JPEG` · `TXT`
-
-<badge>Maximum file size: 5 MB</badge>
-
-Admins can review submissions and update grievance statuses.
-
----
-
-## 🔒 Privacy & Security
-
-Privacy is an important part of face recognition attendance.
+## Privacy and security
 
 - Written consent is required before face enrollment.
-- Student photos are stored with the student record.
-- Face embeddings are stored separately.
-- Class photos are stored with attendance drafts after successful scans.
-- Only admins and staff authorized for the relevant class can download class photos from the review screen.
-- Student photos and class photos remain stored until manually deleted.
+- Student photos are stored with the student record, and face embeddings are stored separately.
+- Class photos are saved with attendance drafts after successful scans.
+- Only admins and staff authorized for the class can download class photos from the review screen.
+- Student and class photos remain stored until manually deleted.
 
-For real-world deployment, implement secure authentication, HTTPS, appropriate access controls, data retention rules, secure storage, and a consent withdrawal and deletion process.
+> [!IMPORTANT]
+> This project is a demonstration. Before real-world use, add secure authentication, HTTPS, access controls, secure storage, data retention rules, and consent withdrawal and deletion.
 
----
+## Limitations
 
-## 🌐 Camera Access
+- Recognition accuracy depends on lighting, camera position, image and enrollment quality.
+- Matches can be wrong, so staff should verify every draft.
+- Timetable, facilities, hostel and vacancy details are illustrative demo data, not live information. In the sample timetable, Saturday classes end at 12:00 PM.
 
-The browser camera works in secure contexts:
+## Roadmap
 
-- `localhost` during development
-- HTTPS during deployment
-
-Camera access may not work on a regular HTTP website hosted remotely.
-
----
-
-## 📷 Screenshots
-
-<!-- Add actual screenshots here when available -->
-
-### 🔐 Login Page
-![Login Page](screenshots/login.png)
-
-### 📊 Admin Dashboard
-![Admin Dashboard](screenshots/dashboard.png)
-
-### 📸 Face Attendance
-![Face Attendance](screenshots/attendance.png)
-
-### 🎓 Student Dashboard
-![Student Dashboard](screenshots/student_dashboard.png)
-
----
-
-## 📌 Limitations
-
-- Campus information is demonstration data.
-- Hostel vacancy information is not live.
-- Face recognition accuracy depends on image quality, lighting, camera position, and enrollment quality.
-- Attendance is generated as a draft and requires staff review.
-- Demo accounts are not intended for production use.
-- Facial recognition should not be treated as infallible; staff should verify uncertain matches.
-
----
-
-## 🔮 Future Enhancements
-
-- [ ] Cloud deployment
 - [ ] Secure authentication and password hashing
+- [ ] Improved privacy controls and data retention
+- [ ] Better face matching and confidence handling
+- [ ] Cloud deployment
 - [ ] Real-time attendance dashboard
-- [ ] Improved face matching and confidence handling
-- [ ] Automated notification system
-- [ ] Export attendance to Excel and PDF
-- [ ] Student mobile application
+- [ ] Automated notifications
+- [ ] Excel and PDF export
+- [ ] Student mobile app
 - [ ] Advanced analytics
-- [ ] Improved privacy controls and data retention management
+
+## Author
+
+**Rishi Patil**, Computer Science & Engineering student
+[FaceID repository](https://github.com/RishiPatil48/FaceID)
 
 ---
 
-## 👨‍💻 Developer
+<div align="center">
 
-**Rishi Patil**
+Built with Python, FastAPI, JavaScript and OpenCV
 
-Computer Science & Engineering Student
-
-### GitHub Repository
-
-🔗 [FaceID – GitHub Repository](https://github.com/RishiPatil48/FaceID)
-
----
-
-<p align="center">
-
-**Built with ❤️ using Python, FastAPI, JavaScript & OpenCV**
-
-</p>
+</div>
